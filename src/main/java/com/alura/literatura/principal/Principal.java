@@ -50,6 +50,7 @@ public class Principal {
 
         do {
             System.out.println("""
+                     -----------------------------------------------
                      ------- Menu -------\n
                     1) Buscar libro por titulo\s
                     2) Lista de libros registrados\s
@@ -61,7 +62,7 @@ public class Principal {
                     """
             );
             opcion = teclado.nextInt();
-            teclado.nextLine();
+//            teclado.nextLine();
 
             switch (opcion) {
                 case 1:
@@ -172,16 +173,20 @@ public class Principal {
                             """);
                     System.out.println("Escribe el código del idioma (ej: es, en, fr):");
                     String idioma = teclado.nextLine().toLowerCase().trim();
+                    teclado.nextLine();
+
                     System.out.println("-----------------------------------------------");
                     List<DatosLibros> librosIdiomas = datos.resultados().stream()
-                            .filter(l -> l.idiomas() != null && !l.idiomas().isEmpty() && l.idiomas().contains(idioma)).collect(Collectors.toList());
+                            .filter(l -> l.idiomas() != null && !l.idiomas().isEmpty() &&
+                                    l.idiomas().contains(idioma))
+                            .collect(Collectors.toList());
+
                     if (librosIdiomas.isEmpty()) {
                         System.out.println("No se encontraron libros en el idioma '" + idioma + "'");
                         System.out.println("¿Quizás quisiste decir alguno de estos?");
 
-                        // Mostrar sugerencias de idiomas disponibles
                         datos.resultados().stream()
-                                .flatMap(libro -> libro.idiomas().stream())
+                                .flatMap(l -> l.idiomas().stream())
                                 .distinct()
                                 .sorted()
                                 .limit(10)
@@ -205,9 +210,12 @@ public class Principal {
                                                 .map(this::obtenerNombreIdioma)
                                                 .collect(Collectors.joining(", ")));
                             }
-                            System.out.println("-----------------------------------------------");
+
+                            System.out.println("ESTADÍSTICAS:");
+                            System.out.println("• Total de libros: " + librosIdiomas.size());
                         });
                     }
+                    System.out.println("-----------------------------------------------");
                     break;
 
                 case 0:
